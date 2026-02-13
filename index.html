@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>8th Farewell Party Planner</title>
+
+  <style>
+    :root{
+      --bg1:#0b001a;
+      --bg2:#1a0037;
+      --txt:#fff;
+      --muted:rgba(255,255,255,.7);
+      --hot:#ff4dff;
+      --lime:#76ff6a;
+      --aqua:#2ee9ff;
+      --warn:#ff2f4a;
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto;
+      color:var(--txt);
+      min-height:100vh;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,77,255,.35), transparent 40%),
+        radial-gradient(circle at 80% 30%, rgba(46,233,255,.25), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(118,255,106,.18), transparent 50%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 26px 16px 60px;
+    }
+    header{
+      text-align:center;
+      padding: 18px 12px 12px;
+    }
+    .badge{
+      display:inline-block;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow);
+      letter-spacing: .8px;
+      font-weight: 800;
+    }
+    h1{
+      margin: 14px 0 6px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height:1.05;
+      text-shadow: 0 10px 30px rgba(0,0,0,.6);
+    }
+    .sub{
+      margin:0 auto;
+      max-width: 650px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .mini{
+      margin-top: 14px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      justify-content:center;
+    }
+    .pill{
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px dashed rgba(255,255,255,.22);
+    }
+    .editable{
+      outline:none;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.08);
+      display:inline-block;
+      min-width: 50px;
+    }
+    .card{
+      margin-top: 16px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+    .row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    h2{ margin:0; font-size: 22px; }
+    .progressBox{
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .progressText{
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+    .bar{
+      margin-top:10px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.1);
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,.14);
+    }
+    .fill{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--hot), var(--aqua), var(--lime));
+      transition: width .35s ease;
+      border-radius: 999px;
+    }
+    .quote{
+      margin-top:10px;
+      color: rgba(255,255,255,.75);
+      font-size: 14px;
+    }
+    .list{
+      margin-top: 14px;
+      display:grid;
+      gap:12px;
+    }
+    .item{
+      display:grid;
+      grid-template-columns: 1fr 220px 140px;
+      gap:12px;
+      align-items:center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .item:hover{
+      transform: translateY(-2px);
+      border-color: rgba(255,255,255,.22);
+    }
+    .left{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .tag{ font-size: 26px; }
+    .name{ font-weight: 900; font-size: 16px; }
+    .small{ color: rgba(255,255,255,.65); font-size: 13px; }
+    select, input{
+      width:100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.18);
+      color: white;
+      outline:none;
+    }
+    select:focus, input:focus{ border-color: rgba(46,233,255,.55); }
+    .status{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .chk{ width: 22px; height: 22px; accent-color: var(--lime); }
+    .btn{
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.06);
+      color: white;
+      font-weight: 900;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease;
+    }
+    .btn:hover{ transform: translateY(-2px); background: rgba(255,255,255,.1); }
+    .btn:active{ transform: translateY(0px); }
+    .danger{
+      border-color: rgba(255,47,74,.35);
+      background: rgba(255,47,74,.12);
+    }
+    .glow{
+      border-color: rgba(255,77,255,.35);
+      box-shadow: 0 0 30px rgba(255,77,255,.12);
+    }
+    .actions{
+      margin-top: 14px;
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    footer{
+      margin-top: 14px;
+      text-align:center;
+      color: rgba(255,255,255,.6);
+      font-size: 14px;
+    }
+    #confetti{
+      position: fixed;
+      inset:0;
+      pointer-events:none;
+      z-index:9999;
+    }
+    @media (max-width: 780px){
+      .item{ grid-template-columns: 1fr; }
+      .status{ justify-content:flex-start; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">🎉 8th FAREWELL PLANNER 🎉</div>
+      <h1>Operation: Not Embarrassing</h1>
+      <p class="sub">Assign who brings what so we don’t end up with 7 cakes and 0 drinks.</p>
+
+      <div class="mini">
+        <div class="pill">📍 Location: <span contenteditable="true" class="editable" id="place">Classroom / Hall</span></div>
+        <div class="pill">🗓 Date: <span contenteditable="true" class="editable" id="date">____</span></div>
+        <div class="pill">⏰ Time: <span contenteditable="true" class="editable" id="time">____</span></div>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row">
+        <h2>🍽 Party Items</h2>
+        <button id="resetBtn" class="btn danger">RESET 😈</button>
+      </div>
+
+      <div class="progressBox">
+        <div class="progressText">
+          <span id="doneCount">0</span>/<span id="totalCount">0</span> assigned
+        </div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="quote" id="quote"></div>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <div class="actions">
+        <button class="btn" id="copyBtn">📋 Copy List</button>
+        <button class="btn glow" id="completeBtn">🎊 Force Party Mode</button>
+      </div>
+    </section>
+
+    <footer>
+      made by <b>Aimy</b> 💅 (don’t ask questions, just be impressed)
+    </footer>
+  </div>
+
+  <canvas id="confetti"></canvas>
+
+  <script>
+    const ITEMS = [
+      { icon: "🥤", name: "Drinks", note: "water / juice / soda" },
+      { icon: "🥗", name: "Veg Main", note: "biryani / noodles / pulao etc" },
+      { icon: "🍗", name: "Nonveg Main", note: "chicken / etc" },
+      { icon: "🥟", name: "Veg App", note: "rolls / momos / cutlet" },
+      { icon: "🍤", name: "Nonveg App", note: "wings / nuggets / etc" },
+      { icon: "🍟", name: "Chips", note: "the emergency food" },
+      { icon: "🍱", name: "Snack Box / Whatever", note: "anything" },
+      { icon: "🎂", name: "Cake", note: "DO NOT FORGET THIS" },
+      { icon: "🧂", name: "Something Savoury", note: "something salty" },
+      { icon: "🍬", name: "Something Sweet", note: "dessert / chocolates" },
+      { icon: "🥪", name: "Something With Bread", note: "sandwiches / garlic bread" },
+      { icon: "🍟🔥", name: "Something Fried", note: "fries / pakoda / etc" },
+    ];
+
+    const PEOPLE = [
+      "— choose —",
+      "Aimy",
+      "Pujya",
+      "Saina",
+      "Shrithika",
+      "Surya",
+      "Sia",
+      "Anahita",
+      "Someone Responsible™",
+      "The Rich Kid 💸",
+      "The One Who Forgets 😭"
+    ];
+
+    const QUOTES = [
+      "If nobody brings drinks we are literally eating dry chips like desert people.",
+      "Reminder: one cake is not enough. Two cakes is suspicious. Three cakes is iconic.",
+      "If you bring nothing you will be judged silently. ❤️",
+      "This website is the only thing holding this party together.",
+      "8th farewell… aka the final season before chaos.",
+      "Assign items before someone brings ONLY ketchup."
+    ];
+
+    const list = document.getElementById("list");
+    const doneCount = document.getElementById("doneCount");
+    const totalCount = document.getElementById("totalCount");
+    const fill = document.getElementById("fill");
+    const quote = document.getElementById("quote");
+
+    const place = document.getElementById("place");
+    const date = document.getElementById("date");
+    const time = document.getElementById("time");
+
+    totalCount.textContent = ITEMS.length;
+
+    function keyFor(i){ return `farewell_item_${i}`; }
+    function metaKey(k){ return `farewell_meta_${k}`; }
+
+    function saveMeta(){
+      localStorage.setItem(metaKey("place"), place.textContent.trim());
+      localStorage.setItem(metaKey("date"), date.textContent.trim());
+      localStorage.setItem(metaKey("time"), time.textContent.trim());
+    }
+    function loadMeta(){
+      place.textContent = localStorage.getItem(metaKey("place")) || "Classroom / Hall";
+      date.textContent = localStorage.getItem(metaKey("date")) || "____";
+      time.textContent = localStorage.getItem(metaKey("time")) || "____";
+    }
+
+    function randomQuote(){
+      quote.textContent = "💬 " + QUOTES[Math.floor(Math.random() * QUOTES.length)];
+    }
+
+    function render(){
+      list.innerHTML = "";
+      let assigned = 0;
+
+      ITEMS.forEach((it, i) => {
+        const saved = JSON.parse(localStorage.getItem(keyFor(i)) || "{}");
+        const who = saved.who || "— choose —";
+        const note = saved.note || "";
+        const checked = !!saved.checked;
+
+        if (who !== "— choose —") assigned++;
+
+        const div = document.createElement("div");
+        div.className = "item";
+
+        div.innerHTML = `
+          <div class="left">
+            <div class="tag">${it.icon}</div>
+            <div>
+              <div class="name">${it.name}</div>
+              <div class="small">${it.note}</div>
+            </div>
+          </div>
+
+          <div>
+            <select data-i="${i}" class="who">
+              ${PEOPLE.map(p => `<option ${p===who ? "selected":""}>${p}</option>`).join("")}
+            </select>
+            <input data-i="${i}" class="note" placeholder="extra note (optional)" value="${note}">
+          </div>
+
+          <div class="status">
+            <label class="small">done?</label>
+            <input data-i="${i}" class="chk" type="checkbox" ${checked ? "checked":""}>
+          </div>
+        `;
+
+        list.appendChild(div);
+      });
+
+      doneCount.textContent = assigned;
+      const pct = Math.round((assigned / ITEMS.length) * 100);
+      fill.style.width = pct + "%";
+
+      if (assigned === ITEMS.length){
+        partyTime();
+      }
+    }
+
+    function updateItem(i, patch){
+      const old = JSON.parse(localStorage.getItem(keyFor(i)) || "{}");
+      const updated = { ...old, ...patch };
+      localStorage.setItem(keyFor(i), JSON.stringify(updated));
+      render();
+    }
+
+    list.addEventListener("input", (e) => {
+      const i = e.target.dataset.i;
+      if (i === undefined) return;
+
+      if (e.target.classList.contains("who")){
+        updateItem(i, { who: e.target.value });
+      }
+      if (e.target.classList.contains("note")){
+        updateItem(i, { note: e.target.value });
+      }
+    });
+
+    list.addEventListener("change", (e) => {
+      const i = e.target.dataset.i;
+      if (i === undefined) return;
+
+      if (e.target.classList.contains("chk")){
+        updateItem(i, { checked: e.target.checked });
+      }
+    });
+
+    ["keyup","blur"].forEach(ev=>{
+      place.addEventListener(ev, saveMeta);
+      date.addEventListener(ev, saveMeta);
+      time.addEventListener(ev, saveMeta);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", () => {
+      const lines = [];
+      lines.push("🎉 8th Farewell Party Planner 🎉");
+      lines.push(`📍 ${place.textContent.trim()} | 🗓 ${date.textContent.trim()} | ⏰ ${time.textContent.trim()}`);
+      lines.push("");
+
+      ITEMS.forEach((it, i) => {
+        const saved = JSON.parse(localStorage.getItem(keyFor(i)) || "{}");
+        const who = saved.who || "—";
+        const note = saved.note ? ` (${saved.note})` : "";
+        const mark = saved.checked ? "✅" : "⬜";
+        lines.push(`${mark} ${it.name} — ${who}${note}`);
+      });
+
+      navigator.clipboard.writeText(lines.join("\n"));
+      alert("Copied 😈 now paste in the class group");
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if(!confirm("Reset everything?? This will delete all assignments 😭")) return;
+      ITEMS.forEach((_, i)=> localStorage.removeItem(keyFor(i)));
+      localStorage.removeItem(metaKey("place"));
+      localStorage.removeItem(metaKey("date"));
+      localStorage.removeItem(metaKey("time"));
+      loadMeta();
+      render();
+      randomQuote();
+    });
+
+    document.getElementById("completeBtn").addEventListener("click", partyTime);
+
+    function partyTime(){
+      randomQuote();
+      startConfetti();
+      setTimeout(stopConfetti, 1800);
+    }
+
+    // Confetti
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    let confettiOn = false;
+    let bits = [];
+
+    function resize(){
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    addEventListener("resize", resize);
+    resize();
+
+    function startConfetti(){
+      confettiOn = true;
+      bits = [];
+      for(let i=0;i<180;i++){
+        bits.push({
+          x: Math.random()*canvas.width,
+          y: -20 - Math.random()*canvas.height,
+          r: 3 + Math.random()*6,
+          vy: 2 + Math.random()*6,
+          vx: -2 + Math.random()*4,
+          rot: Math.random()*Math.PI,
+          vr: -0.2 + Math.random()*0.4
+        });
+      }
+      requestAnimationFrame(loop);
+    }
+
+    function stopConfetti(){ confettiOn = false; }
+
+    function loop(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+
+      bits.forEach(b=>{
+        b.x += b.vx;
+        b.y += b.vy;
+        b.rot += b.vr;
+
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = `hsl(${Math.random()*360}, 100%, 60%)`;
+        ctx.fillRect(-b.r, -b.r, b.r*2, b.r*2);
+        ctx.restore();
+      });
+
+      bits = bits.filter(b => b.y < canvas.height + 30);
+
+      if(confettiOn || bits.length){
+        requestAnimationFrame(loop);
+      }
+    }
+
+    // init
+    loadMeta();
+    randomQuote();
+    render();
+  </script>
+</body>
+</html>
